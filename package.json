@@ -1,0 +1,108 @@
+{
+  "name": "devports",
+  "displayName": "DevPorts",
+  "description": "See every dev port you have listening in the status bar. Open, copy, or kill them from one dropdown.",
+  "version": "0.1.5",
+  "publisher": "utreras",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.81.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "ports",
+    "localhost",
+    "kill",
+    "process",
+    "dev server"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/utreras/vscode-devports.git"
+  },
+  "bugs": {
+    "url": "https://github.com/utreras/vscode-devports/issues"
+  },
+  "homepage": "https://github.com/utreras/vscode-devports#readme",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "devports.show",
+        "title": "DevPorts: Show listening ports",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "devports.killAll",
+        "title": "DevPorts: Kill all listening dev ports"
+      },
+      {
+        "command": "devports.refresh",
+        "title": "DevPorts: Rescan ports"
+      }
+    ],
+    "configuration": {
+      "title": "DevPorts",
+      "properties": {
+        "devports.ranges": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "3000-3999",
+            "4000-4999",
+            "5173",
+            "8000-8099",
+            "8787"
+          ],
+          "markdownDescription": "Port ranges to watch. A single port (`5173`) or a range (`3000-3999`). Everything outside these ranges is ignored, which is what keeps system services out of the list."
+        },
+        "devports.refreshSeconds": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "description": "How often to rescan listening ports."
+        },
+        "devports.healthCheck": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Send a `HEAD /` request to each port to tell a server that is answering from one that is only bound. The result is cached per process, so each server is asked once rather than once per poll."
+        },
+        "devports.healthTimeoutMs": {
+          "type": "number",
+          "default": 900,
+          "minimum": 100,
+          "markdownDescription": "How long to wait for the health check before marking a port as not answering."
+        }
+      }
+    }
+  },
+  "extensionKind": [
+    "workspace",
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true,
+      "description": "DevPorts never executes workspace code. It reads the name field of a package.json only to label a row."
+    },
+    "virtualWorkspaces": {
+      "supported": true,
+      "description": "Ports are read from the machine, not from the workspace, so a virtual workspace changes nothing."
+    }
+  }
+}

@@ -4,8 +4,8 @@
   <p>Every dev port you have listening, in the statusbar. Open, copy or kill them from one dropdown<br>
   maintained by <a href="https://github.com/utreras">@utreras</a></p>
   <p>
-    <a href="https://marketplace.visualstudio.com/items?itemName=utreras.devports"><img src="https://img.shields.io/visual-studio-marketplace/v/utreras.devports?style=flat&color=0F62FE&label=marketplace" alt="Marketplace"/></a>&nbsp;
-    <a href="https://marketplace.visualstudio.com/items?itemName=utreras.devports"><img src="https://img.shields.io/visual-studio-marketplace/i/utreras.devports?style=flat&color=0F62FE&label=installs" alt="Installs"/></a>&nbsp;
+    <a href="https://marketplace.visualstudio.com/items?itemName=utreras.devports"><img src="https://vsmarketplacebadges.dev/version-short/utreras.devports.svg?style=flat&color=0F62FE&label=marketplace" alt="Marketplace"/></a>&nbsp;
+    <a href="https://marketplace.visualstudio.com/items?itemName=utreras.devports"><img src="https://vsmarketplacebadges.dev/installs-short/utreras.devports.svg?style=flat&color=0F62FE&label=installs" alt="Installs"/></a>&nbsp;
     <img src="https://img.shields.io/badge/VS%20Code-%5E1.81-0F62FE?style=flat" alt="VS Code ^1.81"/>&nbsp;
     <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux-64748B?style=flat" alt="macOS and Linux"/>&nbsp;
     <img src="https://img.shields.io/badge/dependencies-0-22C55E?style=flat" alt="zero dependencies"/>&nbsp;

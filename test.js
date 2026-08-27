@@ -141,24 +141,28 @@ setTimeout(async () => {
 
   // The whole point of caching probes: a dev server must not get a request every
   // poll forever, because every one of them lands in the user's terminal.
+  // Deliberately outside every default range: a DevPorts instance running in the
+  // editor watches 3000-3999 and would probe these too, inflating the count.
+  const COUNTED = 19811;
+  const SILENT = 19812;
   let hits = 0;
-  const counted = http.createServer((_, res) => { hits++; res.writeHead(200); res.end(); }).listen(3981);
-  const silent = net.createServer(() => {}).listen(3982);
+  const counted = http.createServer((_, res) => { hits++; res.writeHead(200); res.end(); }).listen(COUNTED);
+  const silent = net.createServer(() => {}).listen(SILENT);
   await new Promise((r) => setTimeout(r, 150));
 
   const cache = new Map();
-  const both = [{ pid: process.pid, port: 3981 }, { pid: process.pid, port: 3982 }];
+  const both = [{ pid: process.pid, port: COUNTED }, { pid: process.pid, port: SILENT }];
   for (let cycle = 0; cycle < 10; cycle++) await probeAll(both, 150, cache);
 
   assert.equal(hits, 1, `an answering server is probed once, not once per poll (got ${hits})`);
-  assert.equal(cache.get(`${process.pid}:3981`).state, SERVING);
-  assert.equal(cache.get(`${process.pid}:3982`).attempts, MAX_ATTEMPTS,
+  assert.equal(cache.get(`${process.pid}:${COUNTED}`).state, SERVING);
+  assert.equal(cache.get(`${process.pid}:${SILENT}`).attempts, MAX_ATTEMPTS,
     "a port that never answers stops being retried");
   ok(`10 poll cycles cost ${hits} request to the live server, capped at ${MAX_ATTEMPTS} for the silent one`);
 
-  pruneProbeCache(cache, [{ pid: process.pid, port: 3981 }]);
-  assert.equal(cache.has(`${process.pid}:3982`), false, "gone processes drop out of the cache");
-  assert.equal(cache.has(`${process.pid}:3981`), true);
+  pruneProbeCache(cache, [{ pid: process.pid, port: COUNTED }]);
+  assert.equal(cache.has(`${process.pid}:${SILENT}`), false, "gone processes drop out of the cache");
+  assert.equal(cache.has(`${process.pid}:${COUNTED}`), true);
   ok("pruning forgets dead pids so a recycled pid is never trusted");
 
   counted.close();

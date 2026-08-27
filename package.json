@@ -1,5 +1,5 @@
 {
-  "name": "devports",
+  "name": "dev-ports",
   "displayName": "DevPorts",
   "description": "See every dev port you have listening in the status bar. Open, copy, or kill them from one dropdown.",
   "version": "0.1.5",
